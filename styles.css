@@ -1,0 +1,356 @@
+/* ── Reset & base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:       #0a0a0a;
+  --black-mid:   #141414;
+  --black-soft:  #1e1e1e;
+  --black-card:  #181818;
+  --border:      #2a2a2a;
+  --yellow:      #f5c400;
+  --yellow-dim:  #c99e00;
+  --green:       #39d353;
+  --green-dim:   #27a83e;
+  --text:        #f0f0f0;
+  --text-muted:  #888;
+  --error:       #ff5f5f;
+  --radius:      12px;
+  --radius-sm:   8px;
+  --transition:  0.2s ease;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--black);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  /* subtle radial glow */
+  background-image:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(245,196,0,.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 100%, rgba(57,211,83,.06) 0%, transparent 70%);
+}
+
+/* ── Page wrapper ─────────────────────────────────────────────────── */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+}
+
+/* ── Brand header ─────────────────────────────────────────────────── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--yellow);
+}
+
+.brand-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--green);
+  filter: drop-shadow(0 0 8px rgba(57,211,83,.5));
+}
+
+/* ── Card ─────────────────────────────────────────────────────────── */
+.card {
+  background: var(--black-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow:
+    0 0 0 1px rgba(245,196,0,.04),
+    0 8px 40px rgba(0,0,0,.6);
+}
+
+.card-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--text);
+}
+
+.card-sub {
+  margin-top: .25rem;
+  font-size: .9rem;
+  color: var(--text-muted);
+}
+
+/* ── Form ─────────────────────────────────────────────────────────── */
+form {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.field label {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="text"] {
+  background: var(--black-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: .95rem;
+  padding: .7rem 1rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+
+.field input:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(245,196,0,.15);
+}
+
+.field input.invalid {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(255,95,95,.12);
+}
+
+.field-error {
+  font-size: .78rem;
+  color: var(--error);
+  min-height: 1em;
+}
+
+/* ── Password wrapper ─────────────────────────────────────────────── */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 2.8rem;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: .2rem;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition);
+}
+
+.toggle-pw:hover { color: var(--yellow); }
+
+.toggle-pw svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Remember / forgot row ────────────────────────────────────────── */
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* Custom checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  display: none;
+}
+
+.checkmark {
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  background: var(--black-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #000;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+/* ── Links ────────────────────────────────────────────────────────── */
+.link {
+  font-size: .85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.link:hover { color: var(--yellow); }
+.link--accent { color: var(--yellow); font-weight: 600; }
+.link--accent:hover { color: var(--green); }
+
+/* ── Primary button ───────────────────────────────────────────────── */
+.btn-primary {
+  margin-top: .25rem;
+  width: 100%;
+  padding: .8rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--yellow);
+  color: #000;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 2px 12px rgba(245,196,0,.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--green);
+  box-shadow: 0 2px 18px rgba(57,211,83,.35);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(.98);
+}
+
+.btn-primary:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(0,0,0,.3);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Sign-up prompt ───────────────────────────────────────────────── */
+.signup-prompt {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--text-muted);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.page-footer {
+  font-size: .75rem;
+  color: #444;
+}
+
+/* ── Success overlay ──────────────────────────────────────────────── */
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn .3s ease;
+}
+
+.success-box {
+  background: var(--black-card);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  max-width: 340px;
+  box-shadow: 0 0 40px rgba(57,211,83,.2);
+}
+
+.success-icon {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--green);
+  filter: drop-shadow(0 0 10px rgba(57,211,83,.6));
+}
+
+.success-box h2 {
+  margin-top: .75rem;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+.success-box p {
+  margin-top: .4rem;
+  font-size: .9rem;
+  color: var(--text-muted);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card { padding: 2rem 1.25rem; }
+  .card-title { font-size: 1.5rem; }
+}
+

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- Brand / logo strip -->
+    <header class="brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">Forge</span>
+    </header>
+
+    <!-- Login card -->
+    <main class="card">
+      <h1 class="card-title">Welcome back</h1>
+      <p class="card-sub">Sign in to continue</p>
+
+      <form id="loginForm" novalidate>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              type="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">
+              <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="field-error" id="passwordError"></span>
+        </div>
+
+        <div class="row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember" />
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+          <a href="#" class="link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-text">Sign in</span>
+          <span class="btn-spinner" id="spinner" hidden></span>
+        </button>
+
+      </form>
+
+      <p class="signup-prompt">
+        Don't have an account? <a href="#" class="link link--accent">Create one</a>
+      </p>
+    </main>
+
+    <footer class="page-footer">© 2025 Forge. All rights reserved.</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
